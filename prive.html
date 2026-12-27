@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prive — Config</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0d0f14;--bg2:#131620;--bg3:#1a1e2a;--bg4:#222738;
+  --border:#2a2f3d;--border2:#353b4d;
+  --text:#e2e4ea;--text2:#8b90a0;--text3:#5a5f72;
+  --accent:#a855f7;--accent2:#7c3aed;--accent-soft:rgba(168,85,247,0.12);
+  --green:#22c55e;--green-soft:rgba(34,197,94,0.15);
+  --red:#ef4444;--yellow:#eab308;--blue:#3b82f6;
+  --radius:8px;--radius-lg:12px;
+}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+::selection{background:var(--accent);color:#fff}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--border2)}
+
+/* ── Header ── */
+.header{background:var(--bg2);border-bottom:1px solid var(--border);padding:0 28px;display:flex;align-items:center;height:52px;position:sticky;top:0;z-index:100;backdrop-filter:blur(12px)}
+.logo{font-size:17px;font-weight:700;color:var(--text);display:flex;align-items:center;gap:10px;letter-spacing:-0.3px}
+.logo-icon{width:28px;height:28px;background:var(--accent);border-radius:7px;display:flex;align-items:center;justify-content:center}
+.logo-icon svg{width:16px;height:16px;fill:#fff}
+.nav{display:flex;gap:2px;margin-left:36px}
+.nav a{padding:8px 16px;border-radius:7px;font-size:13.5px;font-weight:500;color:var(--text2);transition:all .15s;text-decoration:none}
+.nav a:hover{background:var(--bg3);color:var(--text)}
+.nav a.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.header-right{margin-left:auto;display:flex;align-items:center;gap:14px}
+.header-btn{width:34px;height:34px;border-radius:8px;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text2);transition:all .15s}
+.header-btn:hover{background:var(--bg4);color:var(--text)}
+.avatar{width:32px;height:32px;border-radius:8px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+
+/* ── Page ── */
+.page{max-width:1140px;margin:0 auto;padding:32px 28px 80px}
+.page-title{font-size:22px;font-weight:700;margin-bottom:4px;letter-spacing:-0.3px}
+.page-sub{font-size:13.5px;color:var(--text2);margin-bottom:24px}
+
+/* ── Mode bar ── */
+.mode-bar{display:flex;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.mode-tabs{display:flex;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.mode-tab{padding:8px 20px;font-size:13px;font-weight:500;color:var(--text2);cursor:pointer;transition:all .15s;border-right:1px solid var(--border);display:flex;align-items:center;gap:6px}
+.mode-tab:last-child{border-right:none}
+.mode-tab:hover{background:var(--bg3);color:var(--text)}
+.mode-tab.active{background:var(--bg3);color:var(--text);font-weight:600}
+.mode-tab svg{width:14px;height:14px;fill:currentColor}
+.mode-sep{flex:1}
+.status-pill{font-size:12px;color:var(--green);background:var(--green-soft);padding:4px 12px;border-radius:20px;display:flex;align-items:center;gap:6px;font-weight:500}
+.status-pill::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--green)}
+.config-name{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:7px 14px;color:var(--text);font-size:13px;width:180px;outline:none}
+.config-name:focus{border-color:var(--accent)}
+.config-name::placeholder{color:var(--text3)}
+.btn{padding:8px 18px;border-radius:var(--radius);font-size:13px;font-weight:600;border:none;cursor:pointer;display:flex;align-items:center;gap:6px;transition:all .15s}
+.btn-secondary{background:var(--bg3);color:var(--text);border:1px solid var(--border)}
+.btn-secondary:hover{background:var(--bg4);border-color:var(--border2)}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent2)}
+.btn-icon{padding:8px;border-radius:var(--radius);background:var(--bg3);border:1px solid var(--border);color:var(--text2);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.btn-icon:hover{background:var(--bg4);color:var(--text)}
+
+/* ── Visual tab ── */
+.visual-view{display:block}
+.visual-view.hidden{display:none}
+
+/* Section nav */
+.section-nav{display:flex;gap:4px;margin-bottom:20px;overflow-x:auto;padding-bottom:4px}
+.section-btn{padding:8px 16px;border-radius:20px;font-size:12.5px;font-weight:500;color:var(--text2);cursor:pointer;transition:all .15s;white-space:nowrap;background:var(--bg2);border:1px solid var(--border)}
+.section-btn:hover{color:var(--text);border-color:var(--border2)}
+.section-btn.active{background:var(--accent-soft);color:var(--accent);border-color:var(--accent);font-weight:600}
+
+/* Cards */
+.section-content{display:none}
+.section-content.active{display:block}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(460px,1fr));gap:14px}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden}
+.card-header{padding:14px 18px;font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none;transition:background .15s}
+.card-header:hover{background:var(--bg3)}
+.card-header .dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.card-header .arrow{margin-left:auto;color:var(--text3);font-size:11px;transition:transform .2s}
+.card.collapsed .card-body{display:none}
+.card.collapsed .arrow{transform:rotate(-90deg)}
+.card-body{padding:4px 18px 14px}
+
+/* Fields */
+.field{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.04)}
+.field:last-child{border-bottom:none}
+.field-label{font-size:13px;color:var(--text2)}
+.field-value{display:flex;align-items:center;gap:8px}
+
+/* Toggle */
+.toggle{position:relative;width:38px;height:20px;cursor:pointer}
+.toggle input{display:none}
+.toggle .slider{position:absolute;inset:0;background:var(--bg4);border-radius:10px;transition:background .2s}
+.toggle .slider::before{content:'';position:absolute;width:14px;height:14px;border-radius:50%;background:#fff;top:3px;left:3px;transition:transform .2s}
+.toggle input:checked+.slider{background:var(--accent)}
+.toggle input:checked+.slider::before{transform:translateX(18px)}
+
+/* Inputs */
+.input{background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:5px 10px;color:var(--text);font-size:12.5px;width:72px;text-align:right;outline:none;transition:border .15s}
+.input:focus{border-color:var(--accent)}
+.input.wide{width:120px}
+.select{background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:5px 10px;color:var(--text);font-size:12.5px;outline:none;cursor:pointer}
+.select option{background:var(--bg2)}
+
+/* Slider */
+.slider-row{display:flex;align-items:center;gap:8px}
+.range{-webkit-appearance:none;width:90px;height:3px;background:var(--bg4);border-radius:2px;outline:none}
+.range::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:var(--accent);cursor:pointer}
+.range-val{font-size:11px;color:var(--text3);min-width:32px;text-align:right;font-variant-numeric:tabular-nums}
+
+/* Color picker */
+.color-pick{width:28px;height:20px;border-radius:4px;border:1px solid var(--border);cursor:pointer;padding:0;overflow:hidden}
+.color-pick::-webkit-color-swatch-wrapper{padding:0}
+.color-pick::-webkit-color-swatch{border:none}
+
+/* Weapons list */
+.weapons-list{margin-top:6px;padding:8px 12px;background:var(--bg);border-radius:6px;border:1px solid var(--border)}
+.weapon-item{display:flex;align-items:center;justify-content:space-between;padding:4px 0;font-size:12px;color:var(--text2)}
+.weapon-item .remove{color:var(--red);cursor:pointer;font-size:14px;opacity:0.5;transition:opacity .15s}
+.weapon-item .remove:hover{opacity:1}
+.add-weapon{font-size:12px;color:var(--accent);cursor:pointer;padding:4px 0;margin-top:4px;opacity:0.7;transition:opacity .15s}
+.add-weapon:hover{opacity:1}
+
+/* Skin select */
+.skin-row{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.04)}
+.skin-row:last-child{border-bottom:none}
+.skin-label{font-size:12.5px;color:var(--text2);flex:1;min-width:120px}
+.skin-select{flex:1}
+
+/* ── Code tab ── */
+.code-view{display:none;position:relative}
+.code-view.active{display:block}
+.code-container{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden}
+.code-toolbar{display:flex;align-items:center;justify-content:flex-end;padding:8px 12px;border-bottom:1px solid var(--border);gap:8px}
+.code-toolbar .btn{font-size:12px;padding:5px 12px}
+.code-editor{position:relative;font-family:'Cascadia Code','Fira Code','Consolas',monospace;font-size:13px;line-height:1.6;overflow:auto;max-height:70vh;min-height:400px}
+.code-editor pre{margin:0;padding:16px 16px 16px 60px;white-space:pre;color:var(--text)}
+.code-lines{position:absolute;left:0;top:0;padding:16px 0;text-align:right;color:var(--text3);font-size:13px;line-height:1.6;width:50px;user-select:none;border-right:1px solid var(--border)}
+.code-lines span{display:block;padding:0 12px 0 0}
+
+/* Syntax colors */
+.kw{color:#c084fc}
+.str{color:#86efac}
+.num{color:#fbbf24}
+.bool{color:#60a5fa}
+.cmt{color:#5a5f72;font-style:italic}
+.key{color:#e2e4ea}
+
+/* ── Footer bar ── */
+.footer-bar{position:fixed;bottom:0;left:0;right:0;background:var(--bg2);border-top:1px solid var(--border);padding:6px 28px;display:flex;align-items:center;gap:16px;font-size:12px;color:var(--text3);z-index:100}
+.footer-bar .dot{width:6px;height:6px;border-radius:50%;background:var(--green);margin-right:2px;display:inline-block}
+
+/* ── Toast ── */
+.toast{position:fixed;bottom:60px;right:24px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:10px 18px;font-size:13px;color:var(--text);transform:translateY(80px);opacity:0;transition:all .3s;z-index:200;display:flex;align-items:center;gap:8px}
+.toast.show{transform:translateY(0);opacity:1}
+.toast.success{border-color:var(--green)}
+.toast .toast-icon{font-size:16px}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="header">
+  <div class="logo">
+    <div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+    Prive
+  </div>
+  <div class="nav">
+    <a href="/">Dashboard</a>
+    <a href="/prive.html" class="active">Config</a>
+  </div>
+  <div class="header-right">
+    <div class="header-btn" title="Notifications"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg></div>
+    <div class="avatar">P</div>
+  </div>
+</div>
+
+<!-- Page -->
+<div class="page">
+  <div class="page-title">Your config</div>
+  <div class="page-sub">Tune the config your script loads. Changes go live when you press Apply.</div>
+
+  <!-- Mode bar -->
+  <div class="mode-bar">
+    <div class="mode-tabs">
+      <div class="mode-tab active" onclick="switchView('visual')">
+        <svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 100-6 3 3 0 000 6z M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+        Visual
+      </div>
+      <div class="mode-tab" onclick="switchView('code')">
+        <svg viewBox="0 0 24 24"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>
+        Code
+      </div>
+    </div>
+    <div class="status-pill">Live config</div>
+    <div class="mode-sep"></div>
+    <input class="config-name" placeholder="Name this config..." id="configName">
+    <button class="btn btn-secondary" onclick="saveToClipboard()">💾 Save</button>
+    <button class="btn btn-primary" onclick="copyConfig()">✦ Apply</button>
+  </div>
+
+  <!-- Visual View -->
+  <div class="visual-view" id="visualView">
+    <div class="section-nav" id="sectionNav"></div>
+    <div id="sectionsContainer"></div>
+  </div>
+
+  <!-- Code View -->
+  <div class="code-view" id="codeView">
+    <div class="code-container">
+      <div class="code-toolbar">
+        <button class="btn btn-secondary" onclick="copyConfig()">📋 Copy to clipboard</button>
+      </div>
+      <div class="code-editor">
+        <div class="code-lines" id="codeLines"></div>
+        <pre id="codeOutput"></pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<div class="footer-bar">
+  <span>Lua</span>
+  <span>•</span>
+  <span id="lineCount">0 lines</span>
+  <span>•</span>
+  <span><span class="dot"></span> No syntax errors</span>
+  <span style="margin-left:auto">Prive Config Editor</span>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ── Prive Config Model ──
+const cfg = {
+  settings: {
+    'knock check': true,
+    'visible check': true,
+    'self knock check': true,
+    'knife check': true,
+  },
+  targeting: {
+    mode: 'Select',
+  },
+  binds: {
+    'silent aim': 'C',
+    'cam lock': 'X',
+    'triggerbot': 'V',
+    'super jump': 'B',
+    'esp': 'Y',
+    'speed': 'Z',
+  },
+  'silent aimbot': {
+    enabled: true,
+    mode: 'Toggle',
+    hitpart: 'Closest Part',
+    'use prediction': true,
+    prediction: { x: 0.133, y: 0.133, z: 0.133 },
+    fov: {
+      enabled: true,
+      visible: true,
+      mode: '3D',
+      'active color': [0, 17, 255],
+      size: { x: 10, y: 10, z: 10 },
+    },
+    'distance check': { enabled: true, 'max distance': 300 },
+  },
+  'camera aimbot': {
+    enabled: true,
+    mode: 'Toggle',
+    hitpart: 'Closest Part',
+    smoothing: { x: 40, y: 40, z: 40 },
+    'use prediction': true,
+    prediction: { x: 0.133, y: 0.133, z: 0.133 },
+    fov: {
+      enabled: true,
+      visible: true,
+      mode: '3D',
+      'active color': [0, 17, 255],
+      size: { x: 10, y: 10, z: 10 },
+    },
+    'distance check': { enabled: true, 'max distance': 300 },
+  },
+  'trigger bot': {
+    enabled: true,
+    mode: 'Hold',
+    delay: 0.01,
+    'require target': true,
+    'specific weapons': {
+      enabled: false,
+      weapons: ['[Double-Barrel SG]', '[Revolver]', '[TacticalShotgun]'],
+    },
+    fov: {
+      enabled: true,
+      visible: true,
+      mode: '3D',
+      'active color': [0, 17, 255],
+      size: { x: 10, y: 10, z: 10 },
+    },
+    'distance check': { enabled: true, 'max distance': 300 },
+  },
+  'target line': {
+    enabled: true,
+    thickness: 2.2,
+    transparency: 0.8,
+    vulnerable: [255, 85, 127],
+    invulnerable: [150, 150, 150],
+  },
+  'spread modifications': {
+    enabled: true,
+    amount: 1,
+    'specific weapons': {
+      enabled: false,
+      weapons: ['[Double-Barrel SG]', '[TacticalShotgun]'],
+    },
+  },
+  'super jump': {
+    enabled: false,
+    'jump power': 100,
+  },
+  'rapid fire': {
+    enabled: false,
+    delay: 0.01,
+    'specific weapons': {
+      enabled: false,
+      weapons: ['[Revolver]'],
+    },
+  },
+  'hitbox expander': {
+    enabled: false,
+    size: 5,
+  },
+  spiderman: {
+    enabled: false,
+    jumppower: 50,
+    knifejumppower: 60,
+  },
+  'speed modifications': {
+    enabled: true,
+    multiplier: 35,
+  },
+  esp: {
+    enabled: true,
+    color: [255, 255, 255],
+    'target color': [255, 0, 0],
+    'use display name': false,
+    'name above': false,
+  },
+  skins: {
+    enabled: false,
+    weapons: {
+      '[Double-Barrel SG]': 'Golden Age',
+      '[Revolver]': 'Golden Age',
+      '[TacticalShotgun]': 'Shadow',
+      '[Knife]': 'Golden Age Tanto',
+    },
+  },
+  headless: {
+    enabled: false,
+    'remove face accessories': true,
+  },
+};
+
+const SKIN_OPTIONS = {
+  '[Double-Barrel SG]': ['', 'Golden Age', 'Shadow', 'Iced Out', 'Void', 'Dragon', 'Wild West', 'Portal', 'Emerald'],
+  '[Revolver]': ['', 'Golden Age', 'Shadow', 'Iced Out', 'Void', 'Dragon', 'Wild West', 'Portal', 'Emerald'],
+  '[TacticalShotgun]': ['', 'Golden Age', 'Shadow', 'Iced Out', 'Void', 'Dragon', 'Wild West', 'Portal', 'Emerald'],
+  '[Knife]': ['', 'Golden Age Tanto', 'GPO-Knife', 'GPO-Knife Prestige', 'Heaven', 'Love Kukri', 'Purple Dagger', 'Blue Dagger', 'Green Dagger', 'Red Dagger', 'Portal', 'Emerald Butterfly', 'Boy', 'Girl', 'Dragon', 'Void', 'Wild West', 'Iced Out', 'Reptile', 'Emerald', 'Ribbon'],
+};
+
+// ── Section definitions (for Visual tab) ──
+const sections = [
+  { id: 'targeting', label: 'Targeting', icon: '🎯' },
+  { id: 'combat', label: 'Combat', icon: '⚔️' },
+  { id: 'visuals', label: 'Visuals', icon: '👁️' },
+  { id: 'movement', label: 'Movement', icon: '🏃' },
+  { id: 'exploits', label: 'Exploits', icon: '⚡' },
+  { id: 'character', label: 'Character', icon: '🧍' },
+  { id: 'binds', label: 'Keybinds', icon: '⌨️' },
+  { id: 'settings', label: 'Settings', icon: '⚙️' },
+];
+
+// ── Helpers ──
+function rgbToHex(r, g, b) {
+  return '#' + [r,g,b].map(c => c.toString(16).padStart(2,'0')).join('');
+}
+function hexToRgb(hex) {
+  const r = parseInt(hex.slice(1,3),16), g = parseInt(hex.slice(3,5),16), b = parseInt(hex.slice(5,7),16);
+  return [r,g,b];
+}
+
+function makeToggle(path, obj, key) {
+  const id = `t_${path}_${key}`.replace(/[^a-z0-9]/gi,'_');
+  return `<label class="toggle"><input type="checkbox" id="${id}" ${obj[key]?'checked':''} onchange="setVal('${path}','${key}',this.checked)"><span class="slider"></span></label>`;
+}
+function makeSelect(path, obj, key, options) {
+  const id = `s_${path}_${key}`.replace(/[^a-z0-9]/gi,'_');
+  const opts = options.map(o => `<option${obj[key]===o?' selected':''}>${o}</option>`).join('');
+  return `<select class="select" id="${id}" onchange="setVal('${path}','${key}',this.value)">${opts}</select>`;
+}
+function makeNumber(path, obj, key, step) {
+  const id = `n_${path}_${key}`.replace(/[^a-z0-9]/gi,'_');
+  const s = step || (obj[key] < 1 ? '0.001' : '1');
+  return `<input class="input" type="number" step="${s}" id="${id}" value="${obj[key]}" onchange="setVal('${path}','${key}',parseFloat(this.value))">`;
+}
+function makeSlider(path, obj, key, min, max, step) {
+  const id = `r_${path}_${key}`.replace(/[^a-z0-9]/gi,'_');
+  const s = step||1;
+  const dp = s < 1 ? 3 : 0;
+  return `<div class="slider-row"><input class="range" type="range" min="${min}" max="${max}" step="${s}" id="${id}" value="${obj[key]}" oninput="setVal('${path}','${key}',parseFloat(this.value));this.nextElementSibling.textContent=parseFloat(this.value).toFixed(${dp})"><span class="range-val">${Number(obj[key]).toFixed(dp)}</span></div>`;
+}
+function makeColor(path, obj, key) {
+  const c = obj[key];
+  const hex = rgbToHex(c[0],c[1],c[2]);
+  const id = `c_${path}_${key}`.replace(/[^a-z0-9]/gi,'_');
+  return `<input type="color" class="color-pick" id="${id}" value="${hex}" oninput="setVal('${path}','${key}',hexToRgb(this.value))">`;
+}
+function makeKey(path, obj, key) {
+  const id = `k_${path}_${key}`.replace(/[^a-z0-9]/gi,'_');
+  return `<input class="input" style="width:50px;text-align:center;cursor:pointer" id="${id}" value="${obj[key]}" readonly onclick="bindKey(this,'${path}','${key}')">`;
+}
+
+function field(label, control) {
+  return `<div class="field"><span class="field-label">${label}</span><div class="field-value">${control}</div></div>`;
+}
+function card(title, body) {
+  return `<div class="card"><div class="card-header" onclick="this.closest('.card').classList.toggle('collapsed')"><span class="dot"></span>${title}<span class="arrow">▾</span></div><div class="card-body">${body}</div></div>`;
+}
+
+function getRef(path) {
+  return path.split('.').reduce((o,k) => o[k], cfg);
+}
+function setVal(path, key, val) {
+  const obj = getRef(path);
+  obj[key] = val;
+  updateCode();
+}
+
+let bindingEl = null, bindingPath = '', bindingKey = '';
+function bindKey(el, path, key) {
+  if (bindingEl) { bindingEl.style.borderColor = ''; }
+  bindingEl = el;
+  bindingPath = path;
+  bindingKey = key;
+  el.value = '...';
+  el.style.borderColor = 'var(--accent)';
+}
+document.addEventListener('keydown', e => {
+  if (!bindingEl) return;
+  e.preventDefault();
+  const k = e.key.length === 1 ? e.key.toUpperCase() : e.key;
+  bindingEl.value = k;
+  bindingEl.style.borderColor = '';
+  setVal(bindingPath, bindingKey, k);
+  bindingEl = null;
+});
+
+// ── Build Visual Sections ──
+function buildSections() {
+  const nav = document.getElementById('sectionNav');
+  const container = document.getElementById('sectionsContainer');
+  nav.innerHTML = '';
+  container.innerHTML = '';
+
+  sections.forEach((sec, i) => {
+    nav.innerHTML += `<div class="section-btn${i===0?' active':''}" data-sec="${sec.id}" onclick="switchSection('${sec.id}')">${sec.icon} ${sec.label}</div>`;
+    container.innerHTML += `<div class="section-content${i===0?' active':''}" id="sec-${sec.id}">${buildSection(sec.id)}</div>`;
+  });
+}
+
+function fovCard(title, path) {
+  const o = getRef(path);
+  let h = '';
+  h += field('Enabled', makeToggle(path, o, 'enabled'));
+  h += field('Visible', makeToggle(path, o, 'visible'));
+  h += field('Mode', makeSelect(path, o, 'mode', ['3D', '2D']));
+  h += field('Active Color', makeColor(path, o, 'active color'));
+  h += field('Size X', makeSlider(path+'.size', o.size, 'x', 1, 50, 1));
+  h += field('Size Y', makeSlider(path+'.size', o.size, 'y', 1, 50, 1));
+  h += field('Size Z', makeSlider(path+'.size', o.size, 'z', 1, 50, 1));
+  return card(title, h);
+}
+
+function distCard(title, path) {
+  const o = getRef(path);
+  let h = '';
+  h += field('Enabled', makeToggle(path, o, 'enabled'));
+  h += field('Max Distance', makeSlider(path, o, 'max distance', 10, 2000, 10));
+  return card(title, h);
+}
+
+function weaponsCard(title, path) {
+  const o = getRef(path);
+  let h = '';
+  h += field('Enabled', makeToggle(path, o, 'enabled'));
+  h += `<div class="weapons-list" id="wl_${path.replace(/[^a-z0-9]/gi,'_')}">`;
+  o.weapons.forEach((w, i) => {
+    h += `<div class="weapon-item"><span>${w}</span><span class="remove" onclick="removeWeapon('${path}',${i})">×</span></div>`;
+  });
+  h += `<div class="add-weapon" onclick="addWeapon('${path}')">+ Add weapon</div>`;
+  h += `</div>`;
+  return card(title, h);
+}
+
+function buildSection(id) {
+  let html = '<div class="cards">';
+
+  if (id === 'targeting') {
+    // Silent Aimbot
+    let h = '';
+    const sa = cfg['silent aimbot'];
+    h += field('Enabled', makeToggle("silent aimbot", sa, 'enabled'));
+    h += field('Mode', makeSelect("silent aimbot", sa, 'mode', ['Toggle', 'Hold']));
+    h += field('Hit Part', makeSelect("silent aimbot", sa, 'hitpart', ['Closest Part', 'Head', 'UpperTorso', 'HumanoidRootPart']));
+    h += field('Use Prediction', makeToggle("silent aimbot", sa, 'use prediction'));
+    h += field('Prediction X', makeSlider("silent aimbot.prediction", sa.prediction, 'x', 0, 1, 0.001));
+    h += field('Prediction Y', makeSlider("silent aimbot.prediction", sa.prediction, 'y', 0, 1, 0.001));
+    h += field('Prediction Z', makeSlider("silent aimbot.prediction", sa.prediction, 'z', 0, 1, 0.001));
+    html += card('Silent Aimbot', h);
+    html += fovCard('Silent Aim FOV', 'silent aimbot.fov');
+    html += distCard('Silent Aim Distance', 'silent aimbot.distance check');
+
+    // Camera Aimbot
+    h = '';
+    const ca = cfg['camera aimbot'];
+    h += field('Enabled', makeToggle("camera aimbot", ca, 'enabled'));
+    h += field('Mode', makeSelect("camera aimbot", ca, 'mode', ['Toggle', 'Hold']));
+    h += field('Hit Part', makeSelect("camera aimbot", ca, 'hitpart', ['Closest Part', 'Head', 'UpperTorso', 'HumanoidRootPart']));
+    h += field('Smoothing X', makeSlider("camera aimbot.smoothing", ca.smoothing, 'x', 1, 100, 1));
+    h += field('Smoothing Y', makeSlider("camera aimbot.smoothing", ca.smoothing, 'y', 1, 100, 1));
+    h += field('Smoothing Z', makeSlider("camera aimbot.smoothing", ca.smoothing, 'z', 1, 100, 1));
+    h += field('Use Prediction', makeToggle("camera aimbot", ca, 'use prediction'));
+    h += field('Prediction X', makeSlider("camera aimbot.prediction", ca.prediction, 'x', 0, 1, 0.001));
+    h += field('Prediction Y', makeSlider("camera aimbot.prediction", ca.prediction, 'y', 0, 1, 0.001));
+    h += field('Prediction Z', makeSlider("camera aimbot.prediction", ca.prediction, 'z', 0, 1, 0.001));
+    html += card('Camera Aimbot', h);
+    html += fovCard('Cam Lock FOV', 'camera aimbot.fov');
+    html += distCard('Cam Lock Distance', 'camera aimbot.distance check');
+
+    // Targeting mode
+    h = '';
+    h += field('Mode', makeSelect("targeting", cfg.targeting, 'mode', ['Select', 'Automatic']));
+    html += card('Targeting', h);
+  }
+
+  if (id === 'combat') {
+    let h = '';
+    const tb = cfg['trigger bot'];
+    h += field('Enabled', makeToggle("trigger bot", tb, 'enabled'));
+    h += field('Mode', makeSelect("trigger bot", tb, 'mode', ['Toggle', 'Hold', 'Always']));
+    h += field('Delay', makeSlider("trigger bot", tb, 'delay', 0, 1, 0.01));
+    h += field('Require Target', makeToggle("trigger bot", tb, 'require target'));
+    html += card('Triggerbot', h);
+    html += fovCard('Triggerbot FOV', 'trigger bot.fov');
+    html += distCard('Triggerbot Distance', 'trigger bot.distance check');
+    html += weaponsCard('Triggerbot Weapons', 'trigger bot.specific weapons');
+
+    h = '';
+    const rf = cfg['rapid fire'];
+    h += field('Enabled', makeToggle("rapid fire", rf, 'enabled'));
+    h += field('Delay', makeSlider("rapid fire", rf, 'delay', 0, 1, 0.01));
+    html += card('Rapid Fire', h);
+    html += weaponsCard('Rapid Fire Weapons', 'rapid fire.specific weapons');
+
+    h = '';
+    const sp = cfg['spread modifications'];
+    h += field('Enabled', makeToggle("spread modifications", sp, 'enabled'));
+    h += field('Amount', makeSlider("spread modifications", sp, 'amount', 1, 100, 1));
+    html += card('Spread Modifications', h);
+    html += weaponsCard('Spread Weapons', 'spread modifications.specific weapons');
+
+    h = '';
+    const hb = cfg['hitbox expander'];
+    h += field('Enabled', makeToggle("hitbox expander", hb, 'enabled'));
+    h += field('Size', makeSlider("hitbox expander", hb, 'size', 1, 20, 1));
+    html += card('Hitbox Expander', h);
+  }
+
+  if (id === 'visuals') {
+    let h = '';
+    const e = cfg.esp;
+    h += field('Enabled', makeToggle("esp", e, 'enabled'));
+    h += field('Color', makeColor("esp", e, 'color'));
+    h += field('Target Color', makeColor("esp", e, 'target color'));
+    h += field('Use Display Name', makeToggle("esp", e, 'use display name'));
+    h += field('Name Above', makeToggle("esp", e, 'name above'));
+    html += card('ESP', h);
+
+    h = '';
+    const tl = cfg['target line'];
+    h += field('Enabled', makeToggle("target line", tl, 'enabled'));
+    h += field('Thickness', makeSlider("target line", tl, 'thickness', 0.5, 5, 0.1));
+    h += field('Transparency', makeSlider("target line", tl, 'transparency', 0, 1, 0.05));
+    h += field('Vulnerable', makeColor("target line", tl, 'vulnerable'));
+    h += field('Invulnerable', makeColor("target line", tl, 'invulnerable'));
+    html += card('Target Line', h);
+  }
+
+  if (id === 'movement') {
+    let h = '';
+    const sm = cfg['speed modifications'];
+    h += field('Enabled', makeToggle("speed modifications", sm, 'enabled'));
+    h += field('Multiplier', makeSlider("speed modifications", sm, 'multiplier', 1, 100, 1));
+    html += card('Speed Modifications', h);
+
+    h = '';
+    const sj = cfg['super jump'];
+    h += field('Enabled', makeToggle("super jump", sj, 'enabled'));
+    h += field('Jump Power', makeSlider("super jump", sj, 'jump power', 10, 500, 10));
+    html += card('Super Jump', h);
+
+    h = '';
+    const sp = cfg.spiderman;
+    h += field('Enabled', makeToggle("spiderman", sp, 'enabled'));
+    h += field('Jump Power', makeSlider("spiderman", sp, 'jumppower', 10, 200, 5));
+    h += field('Knife Jump Power', makeSlider("spiderman", sp, 'knifejumppower', 10, 200, 5));
+    html += card('Spiderman', h);
+  }
+
+  if (id === 'exploits') {
+    // placeholder for future
+    html += card('Coming Soon', '<div class="field"><span class="field-label" style="color:var(--text3)">More exploits will be added in future updates</span></div>');
+  }
+
+  if (id === 'character') {
+    let h = '';
+    const hl = cfg.headless;
+    h += field('Enabled', makeToggle("headless", hl, 'enabled'));
+    h += field('Remove Face Accessories', makeToggle("headless", hl, 'remove face accessories'));
+    html += card('Headless', h);
+
+    h = '';
+    const sk = cfg.skins;
+    h += field('Enabled', makeToggle("skins", sk, 'enabled'));
+    for (const [weapon, skin] of Object.entries(sk.weapons)) {
+      const opts = (SKIN_OPTIONS[weapon] || ['']).map(o => `<option${skin===o?' selected':''}>${o}</option>`).join('');
+      h += `<div class="skin-row"><span class="skin-label">${weapon}</span><select class="select skin-select" onchange="cfg.skins.weapons['${weapon}']=this.value;updateCode()">${opts}</select></div>`;
+    }
+    html += card('Skins', h);
+  }
+
+  if (id === 'binds') {
+    let h = '';
+    for (const [name, key] of Object.entries(cfg.binds)) {
+      h += field(name.charAt(0).toUpperCase() + name.slice(1), makeKey("binds", cfg.binds, name));
+    }
+    html += card('Keybinds', h);
+  }
+
+  if (id === 'settings') {
+    let h = '';
+    const s = cfg.settings;
+    h += field('Knock Check', makeToggle("settings", s, 'knock check'));
+    h += field('Visible Check', makeToggle("settings", s, 'visible check'));
+    h += field('Self Knock Check', makeToggle("settings", s, 'self knock check'));
+    h += field('Knife Check', makeToggle("settings", s, 'knife check'));
+    html += card('Settings', h);
+  }
+
+  html += '</div>';
+  return html;
+}
+
+function switchSection(id) {
+  document.querySelectorAll('.section-btn').forEach(b => b.classList.toggle('active', b.dataset.sec === id));
+  document.querySelectorAll('.section-content').forEach(c => c.classList.toggle('active', c.id === 'sec-'+id));
+}
+
+function removeWeapon(path, idx) {
+  const o = getRef(path);
+  o.weapons.splice(idx, 1);
+  buildSections();
+  updateCode();
+}
+function addWeapon(path) {
+  const name = prompt('Weapon name (e.g. [Revolver]):');
+  if (!name) return;
+  const o = getRef(path);
+  o.weapons.push(name);
+  buildSections();
+  updateCode();
+}
+
+// ── Code Generation ──
+function toLua(obj, indent) {
+  indent = indent || 1;
+  const pad = '    '.repeat(indent);
+  const pad0 = '    '.repeat(indent - 1);
+  const lines = [];
+
+  for (const [k, v] of Object.entries(obj)) {
+    const luaKey = /^[a-zA-Z_][a-zA-Z0-9_]*$/.test(k) ? k : `['${k}']`;
+
+    if (Array.isArray(v)) {
+      if (v.length === 3 && typeof v[0] === 'number' && k.includes('color') || k === 'vulnerable' || k === 'invulnerable') {
+        lines.push(`${pad}${luaKey} = Color3.fromRGB(${v[0]}, ${v[1]}, ${v[2]}),`);
+      } else {
+        const items = v.map(w => `${pad}    '${w}',`).join('\n');
+        lines.push(`${pad}${luaKey} = {\n${items}\n${pad}},`);
+      }
+    } else if (typeof v === 'object' && v !== null) {
+      lines.push(`${pad}${luaKey} = {`);
+      lines.push(toLua(v, indent + 1));
+      lines.push(`${pad}},`);
+    } else if (typeof v === 'boolean') {
+      lines.push(`${pad}${luaKey} = ${v},`);
+    } else if (typeof v === 'number') {
+      lines.push(`${pad}${luaKey} = ${v},`);
+    } else if (typeof v === 'string') {
+      lines.push(`${pad}${luaKey} = '${v}',`);
+    }
+  }
+
+  return lines.join('\n');
+}
+
+function generateLua() {
+  // Add comments for modes
+  let lua = `shared.Prive = {\n`;
+
+  // Settings
+  lua += `    ['settings'] = {\n`;
+  for (const [k,v] of Object.entries(cfg.settings)) {
+    lua += `        ['${k}'] = ${v},\n`;
+  }
+  lua += `    },\n\n`;
+
+  // Targeting
+  lua += `    ['targeting'] = {\n`;
+  lua += `        ['mode'] = '${cfg.targeting.mode}', -- Select/Automatic\n`;
+  lua += `    },\n\n`;
+
+  // Binds
+  lua += `    ['binds'] = {\n`;
+  for (const [k,v] of Object.entries(cfg.binds)) {
+    lua += `        ['${k}'] = '${v}',\n`;
+  }
+  lua += `    },\n\n`;
+
+  // Helper for aimbot sections
+  function aimbotSection(name, obj, hasSmoothing) {
+    let s = `    ['${name}'] = {\n`;
+    s += `        ['enabled'] = ${obj.enabled},\n`;
+    s += `        ['mode'] = '${obj.mode}',\n`;
+    s += `        ['hitpart'] = '${obj.hitpart}',\n`;
+    if (hasSmoothing) {
+      s += `        ['smoothing'] = {\n`;
+      s += `            ['x'] = ${obj.smoothing.x},\n`;
+      s += `            ['y'] = ${obj.smoothing.y},\n`;
+      s += `            ['z'] = ${obj.smoothing.z},\n`;
+      s += `        },\n`;
+    }
+    s += `        ['use prediction'] = ${obj['use prediction']},\n`;
+    s += `        ['prediction'] = {\n`;
+    s += `            ['x'] = ${obj.prediction.x},\n`;
+    s += `            ['y'] = ${obj.prediction.y},\n`;
+    s += `            ['z'] = ${obj.prediction.z},\n`;
+    s += `        },\n`;
+    s += `        ['fov'] = {\n`;
+    s += `            ['enabled'] = ${obj.fov.enabled},\n`;
+    s += `            ['visible'] = ${obj.fov.visible},\n`;
+    s += `            ['mode'] = '${obj.fov.mode}', -- 3D/2D\n`;
+    s += `            ['active color'] = Color3.fromRGB(${obj.fov['active color'].join(', ')}),\n`;
+    s += `            ['size'] = {\n`;
+    s += `                ['x'] = ${obj.fov.size.x},\n`;
+    s += `                ['y'] = ${obj.fov.size.y},\n`;
+    s += `                ['z'] = ${obj.fov.size.z},\n`;
+    s += `            },\n`;
+    s += `        },\n`;
+    s += `        ['distance check'] = {\n`;
+    s += `            ['enabled'] = ${obj['distance check'].enabled},\n`;
+    s += `            ['max distance'] = ${obj['distance check']['max distance']},\n`;
+    s += `        },\n`;
+    s += `    },\n\n`;
+    return s;
+  }
+
+  lua += aimbotSection('silent aimbot', cfg['silent aimbot'], false);
+  lua += aimbotSection('camera aimbot', cfg['camera aimbot'], true);
+
+  // Trigger bot
+  const tb = cfg['trigger bot'];
+  lua += `    ['trigger bot'] = {\n`;
+  lua += `        ['enabled'] = ${tb.enabled},\n`;
+  lua += `        ['mode'] = '${tb.mode}',\n`;
+  lua += `        ['delay'] = ${tb.delay},\n`;
+  lua += `        ['require target'] = ${tb['require target']},\n`;
+  lua += `        ['specific weapons'] = {\n`;
+  lua += `            ['enabled'] = ${tb['specific weapons'].enabled},\n`;
+  lua += `            ['weapons'] = {\n`;
+  tb['specific weapons'].weapons.forEach(w => { lua += `                '${w}',\n`; });
+  lua += `            },\n`;
+  lua += `        },\n`;
+  lua += `        ['fov'] = {\n`;
+  lua += `            ['enabled'] = ${tb.fov.enabled},\n`;
+  lua += `            ['visible'] = ${tb.fov.visible},\n`;
+  lua += `            ['mode'] = '${tb.fov.mode}', -- 3D/2D\n`;
+  lua += `            ['active color'] = Color3.fromRGB(${tb.fov['active color'].join(', ')}),\n`;
+  lua += `            ['size'] = {\n`;
+  lua += `                ['x'] = ${tb.fov.size.x},\n`;
+  lua += `                ['y'] = ${tb.fov.size.y},\n`;
+  lua += `                ['z'] = ${tb.fov.size.z},\n`;
+  lua += `            },\n`;
+  lua += `        },\n`;
+  lua += `        ['distance check'] = {\n`;
+  lua += `            ['enabled'] = ${tb['distance check'].enabled},\n`;
+  lua += `            ['max distance'] = ${tb['distance check']['max distance']},\n`;
+  lua += `        },\n`;
+  lua += `    },\n\n`;
+
+  // Target line
+  const tl = cfg['target line'];
+  lua += `    ['target line'] = {\n`;
+  lua += `        ['enabled'] = ${tl.enabled},\n`;
+  lua += `        ['thickness'] = ${tl.thickness},\n`;
+  lua += `        ['transparency'] = ${tl.transparency},\n`;
+  lua += `        ['vulnerable'] = Color3.fromRGB(${tl.vulnerable.join(', ')}),\n`;
+  lua += `        ['invulnerable'] = Color3.fromRGB(${tl.invulnerable.join(', ')}),\n`;
+  lua += `    },\n\n`;
+
+  // Spread
+  function weaponSection(name, obj) {
+    let s = `    ['${name}'] = {\n`;
+    s += `        ['enabled'] = ${obj.enabled},\n`;
+    for (const [k,v] of Object.entries(obj)) {
+      if (k === 'enabled') continue;
+      if (k === 'specific weapons') {
+        s += `        ['specific weapons'] = {\n`;
+        s += `            ['enabled'] = ${v.enabled},\n`;
+        s += `            ['weapons'] = {\n`;
+        v.weapons.forEach(w => { s += `                '${w}',\n`; });
+        s += `            },\n`;
+        s += `        },\n`;
+      } else if (typeof v === 'number') {
+        s += `        ['${k}'] = ${v},\n`;
+      } else if (typeof v === 'string') {
+        s += `        ['${k}'] = '${v}',\n`;
+      }
+    }
+    s += `    },\n\n`;
+    return s;
+  }
+
+  lua += weaponSection('spread modifications', cfg['spread modifications']);
+  lua += weaponSection('super jump', cfg['super jump']);
+  lua += weaponSection('rapid fire', cfg['rapid fire']);
+
+  // Hitbox
+  lua += `    ['hitbox expander'] = {\n`;
+  lua += `        ['enabled'] = ${cfg['hitbox expander'].enabled},\n`;
+  lua += `        ['size'] = ${cfg['hitbox expander'].size},\n`;
+  lua += `    },\n\n`;
+
+  // Spiderman
+  lua += `    ['spiderman'] = {\n`;
+  lua += `        ['enabled'] = ${cfg.spiderman.enabled},\n`;
+  lua += `        ['jumppower'] = ${cfg.spiderman.jumppower},\n`;
+  lua += `        ['knifejumppower'] = ${cfg.spiderman.knifejumppower},\n`;
+  lua += `    },\n\n`;
+
+  // Speed
+  lua += `    ['speed modifications'] = {\n`;
+  lua += `        ['enabled'] = ${cfg['speed modifications'].enabled},\n`;
+  lua += `        ['multiplier'] = ${cfg['speed modifications'].multiplier},\n`;
+  lua += `    },\n\n`;
+
+  // ESP
+  lua += `    ['esp'] = {\n`;
+  lua += `        ['enabled'] = ${cfg.esp.enabled},\n`;
+  lua += `        ['color'] = Color3.fromRGB(${cfg.esp.color.join(', ')}),\n`;
+  lua += `        ['target color'] = Color3.fromRGB(${cfg.esp['target color'].join(', ')}),\n`;
+  lua += `        ['use display name'] = ${cfg.esp['use display name']},\n`;
+  lua += `        ['name above'] = ${cfg.esp['name above']},\n`;
+  lua += `    },\n\n`;
+
+  // Skins
+  lua += `    ['skins'] = {\n`;
+  lua += `        ['enabled'] = ${cfg.skins.enabled},\n`;
+  lua += `        ['weapons'] = {\n`;
+  for (const [w, s] of Object.entries(cfg.skins.weapons)) {
+    if (s) lua += `            ['${w}'] = "${s}",\n`;
+  }
+  lua += `        },\n`;
+  lua += `    },\n\n`;
+
+  // Headless
+  lua += `    ['headless'] = {\n`;
+  lua += `        ['enabled'] = ${cfg.headless.enabled},\n`;
+  lua += `        ['remove face accessories'] = ${cfg.headless['remove face accessories']},\n`;
+  lua += `    },\n`;
+
+  lua += `}`;
+  return lua;
+}
+
+function highlightLua(code) {
+  code = code.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  return code.replace(/(--[^\n]*)|('[^']*'|"[^"]*")|(\b(?:true|false|nil)\b)|(\b(?:shared|Color3|Enum|fromRGB)\b)|(\b\d+\.?\d*\b)/g,
+    function(m, cmt, str, bool, kw, num) {
+      if (cmt) return '<span class="cmt">'+cmt+'</span>';
+      if (str) return '<span class="str">'+str+'</span>';
+      if (bool) return '<span class="bool">'+bool+'</span>';
+      if (kw) return '<span class="kw">'+kw+'</span>';
+      if (num) return '<span class="num">'+num+'</span>';
+      return m;
+    });
+}
+
+function updateCode() {
+  const lua = generateLua();
+  const lines = lua.split('\n');
+  document.getElementById('codeOutput').innerHTML = highlightLua(lua);
+  document.getElementById('codeLines').innerHTML = lines.map((_, i) => `<span>${i+1}</span>`).join('');
+  document.getElementById('lineCount').textContent = `${lines.length} lines`;
+}
+
+// ── View switching ──
+function switchView(view) {
+  document.querySelectorAll('.mode-tab').forEach((t,i) => t.classList.toggle('active', (view==='visual'?0:1)===i));
+  document.getElementById('visualView').classList.toggle('hidden', view !== 'visual');
+  document.getElementById('codeView').classList.toggle('active', view === 'code');
+  if (view === 'code') updateCode();
+}
+
+// ── Actions ──
+function copyConfig() {
+  const lua = generateLua();
+  navigator.clipboard.writeText(lua).then(() => {
+    toast('Copied to clipboard!', 'success');
+  }).catch(() => {
+    // fallback
+    const ta = document.createElement('textarea');
+    ta.value = lua;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    ta.remove();
+    toast('Copied to clipboard!', 'success');
+  });
+}
+
+function saveToClipboard() {
+  const name = document.getElementById('configName').value || 'prive_config';
+  const lua = generateLua();
+  const blob = new Blob([lua], {type: 'text/plain'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name + '.lua';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  toast('Saved as ' + name + '.lua', 'success');
+}
+
+function toast(msg, type) {
+  const el = document.getElementById('toast');
+  el.innerHTML = `<span class="toast-icon">${type==='success'?'✓':'!'}</span> ${msg}`;
+  el.className = 'toast show ' + (type||'');
+  setTimeout(() => el.classList.remove('show'), 2500);
+}
+
+// ── Init ──
+buildSections();
+updateCode();
+</script>
+</body>
+</html>
