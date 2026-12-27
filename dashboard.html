@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prive — Dashboard</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #0b0d14;
+    color: #e2e8f0;
+    min-height: 100vh;
+  }
+
+  /* ── Navbar ── */
+  .navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 32px;
+    height: 56px;
+    background: #12141d;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .navbar-left {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .navbar-brand {
+    font-size: 18px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #a855f7, #6366f1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.5px;
+  }
+
+  .navbar-links {
+    display: flex;
+    gap: 4px;
+  }
+
+  .navbar-links a {
+    padding: 6px 14px;
+    border-radius: 8px;
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+
+  .navbar-links a:hover { color: #e2e8f0; background: rgba(255,255,255,0.05); }
+  .navbar-links a.active { color: #fff; background: rgba(255,255,255,0.08); }
+
+  .navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .navbar-user {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #a855f7, #6366f1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  .btn-logout {
+    padding: 6px 14px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    color: #94a3b8;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-logout:hover { color: #ef4444; border-color: rgba(239,68,68,0.3); }
+
+  /* ── Main Content ── */
+  .main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 40px 24px;
+  }
+
+  .page-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+
+  .page-subtitle {
+    font-size: 14px;
+    color: #64748b;
+    margin-bottom: 32px;
+  }
+
+  /* ── Connection Status Card ── */
+  .status-card {
+    background: #12141d;
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    padding: 32px;
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  .status-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    margin-bottom: 20px;
+  }
+
+  .status-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+  }
+
+  .status-icon.pc { background: rgba(168,85,247,0.1); }
+  .status-icon.game { background: rgba(99,102,241,0.1); }
+
+  .status-line {
+    width: 80px;
+    height: 2px;
+    background: rgba(255,255,255,0.1);
+    position: relative;
+    margin: 0 8px;
+  }
+
+  .status-line .dot {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #a855f7;
+    top: -3px;
+    left: 0;
+    animation: pulse-dot 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; left: 0; }
+    50% { opacity: 0.5; left: calc(100% - 8px); }
+  }
+
+  .status-label {
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 4px;
+  }
+
+  .status-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+
+  .status-desc {
+    font-size: 13px;
+    color: #64748b;
+    margin-bottom: 12px;
+  }
+
+  .status-link {
+    color: #a855f7;
+    font-size: 13px;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .status-link:hover { color: #c084fc; text-decoration: underline; }
+
+  /* ── Product Cards ── */
+  .products-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .product-card {
+    background: #12141d;
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .product-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
+  .product-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .product-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+  }
+
+  .product-icon.script { background: rgba(168,85,247,0.1); color: #a855f7; }
+  .product-icon.internal { background: rgba(99,102,241,0.1); color: #6366f1; }
+
+  .product-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  .product-desc {
+    font-size: 12px;
+    color: #64748b;
+  }
+
+  .badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+  }
+
+  .badge.active {
+    background: rgba(34,197,94,0.1);
+    color: #22c55e;
+    border: 1px solid rgba(34,197,94,0.2);
+  }
+
+  .badge.inactive {
+    background: rgba(100,116,139,0.1);
+    color: #64748b;
+    border: 1px solid rgba(100,116,139,0.2);
+  }
+
+  .badge.expired {
+    background: rgba(239,68,68,0.1);
+    color: #ef4444;
+    border: 1px solid rgba(239,68,68,0.2);
+  }
+
+  /* ── Connection Status in Card ── */
+  .connection-status {
+    background: rgba(255,255,255,0.03);
+    border-radius: 10px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .connection-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #64748b;
+    flex-shrink: 0;
+  }
+
+  .connection-dot.connected { background: #22c55e; }
+
+  .connection-text {
+    font-size: 13px;
+    font-weight: 500;
+    color: #fff;
+  }
+
+  .connection-hint {
+    font-size: 12px;
+    color: #64748b;
+  }
+
+  /* ── Key Display ── */
+  .key-section { margin-bottom: 16px; }
+
+  .key-label {
+    font-size: 12px;
+    color: #a855f7;
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+
+  .key-display {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0,0,0,0.3);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 8px;
+    padding: 10px 14px;
+  }
+
+  .key-text {
+    flex: 1;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: #94a3b8;
+    letter-spacing: 0.5px;
+  }
+
+  .key-btn {
+    background: none;
+    border: none;
+    color: #64748b;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 4px;
+    transition: color 0.2s;
+  }
+
+  .key-btn:hover { color: #a855f7; }
+
+  .key-expiry {
+    font-size: 12px;
+    color: #22c55e;
+    margin-top: 6px;
+    font-weight: 500;
+  }
+
+  .key-expiry.expired { color: #ef4444; }
+
+  /* ── Action Buttons ── */
+  .product-hint {
+    font-size: 12px;
+    color: #64748b;
+    margin-bottom: 10px;
+    line-height: 1.4;
+  }
+
+  .product-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: auto;
+  }
+
+  .btn {
+    flex: 1;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-decoration: none;
+    border: none;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #a855f7, #6366f1);
+    color: #fff;
+  }
+
+  .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+
+  .btn-secondary {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    color: #e2e8f0;
+  }
+
+  .btn-secondary:hover { background: rgba(255,255,255,0.08); }
+
+  .btn-disabled {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.04);
+    color: #475569;
+    cursor: not-allowed;
+  }
+
+  /* ── No Key State ── */
+  .no-key {
+    text-align: center;
+    padding: 20px 0;
+    color: #64748b;
+    font-size: 13px;
+  }
+
+  /* ── Toast ── */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    padding: 12px 20px;
+    border-radius: 10px;
+    background: #1e1e2e;
+    border: 1px solid rgba(168,85,247,0.3);
+    color: #e2e8f0;
+    font-size: 13px;
+    font-weight: 500;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s;
+    z-index: 200;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 640px) {
+    .products-grid { grid-template-columns: 1fr; }
+    .navbar { padding: 0 16px; }
+    .main { padding: 24px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="navbar-left">
+    <div class="navbar-brand">Prive</div>
+    <div class="navbar-links">
+      <a href="dashboard.html" class="active">Dashboard</a>
+      <a href="prive.html">Config</a>
+    </div>
+  </div>
+  <div class="navbar-right">
+    <div class="navbar-user" id="userInitial">?</div>
+    <button class="btn-logout" onclick="logout()">Log out</button>
+  </div>
+</nav>
+
+<!-- Main -->
+<div class="main">
+  <h1 class="page-title">Dashboard</h1>
+  <p class="page-subtitle">Your products, keys, and whether each one is running.</p>
+
+  <!-- Connection Status -->
+  <div class="status-card">
+    <div class="status-visual">
+      <div>
+        <div class="status-icon pc">🖥️</div>
+        <div class="status-label">Dashboard</div>
+      </div>
+      <div class="status-line"><div class="dot"></div></div>
+      <div>
+        <div class="status-icon game">🎮</div>
+        <div class="status-label">In game</div>
+      </div>
+    </div>
+    <div class="status-title">Waiting for Prive to connect</div>
+    <div class="status-desc">Run the loader in game or launch Internal below. This card updates the moment it connects.</div>
+    <a href="prive.html" class="status-link">Edit your config without connecting →</a>
+  </div>
+
+  <!-- Product Cards -->
+  <div class="products-grid">
+
+    <!-- Script Card -->
+    <div class="product-card" id="scriptCard">
+      <div class="product-header">
+        <div class="product-info">
+          <div class="product-icon script">&lt;/&gt;</div>
+          <div>
+            <div class="product-name">Script</div>
+            <div class="product-desc">Runs through your executor</div>
+          </div>
+        </div>
+        <span class="badge inactive" id="scriptBadge">No Key</span>
+      </div>
+      <div class="connection-status">
+        <div class="connection-dot"></div>
+        <div>
+          <div class="connection-text">Not connected yet</div>
+          <div class="connection-hint">Run the loader in game and it shows up here.</div>
+        </div>
+      </div>
+      <div id="scriptKeySection" class="no-key">No script key linked to your account.</div>
+      <div class="product-actions" id="scriptActions" style="display:none;">
+        <a href="prive.html" class="btn btn-secondary">📋 Edit Config</a>
+      </div>
+    </div>
+
+    <!-- Internal Card -->
+    <div class="product-card" id="internalCard">
+      <div class="product-header">
+        <div class="product-info">
+          <div class="product-icon internal">⚡</div>
+          <div>
+            <div class="product-name">Internal</div>
+            <div class="product-desc">Standalone program, no executor needed</div>
+          </div>
+        </div>
+        <span class="badge inactive" id="internalBadge">No Key</span>
+      </div>
+      <div class="connection-status">
+        <div class="connection-dot"></div>
+        <div>
+          <div class="connection-text">Not connected yet</div>
+          <div class="connection-hint">Press Download and launch it.</div>
+        </div>
+      </div>
+      <div id="internalKeySection" class="no-key">No internal key linked to your account.</div>
+      <div class="product-actions" id="internalActions" style="display:none;">
+        <button class="btn btn-primary" onclick="downloadExternal()">⬇ Download</button>
+        <a href="prive.html" class="btn btn-secondary">📋 Config</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+  const API_BASE = 'http://localhost:5000/api';
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+  }
+
+  function logout() {
+    localStorage.removeItem('prive_key');
+    window.location.href = 'login.html';
+  }
+
+  function formatExpiry(epoch) {
+    if (!epoch) return 'Never expires';
+    const d = new Date(epoch * 1000);
+    const now = Date.now();
+    if (d.getTime() < now) return 'Expired';
+    return 'Expires ' + d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  }
+
+  function maskKey(key) {
+    if (!key || key.length < 10) return '••••••••••••••••••';
+    return key.substring(0, 5) + ' •••• •••• ••••';
+  }
+
+  function renderKey(containerId, actionsId, badgeId, keyData) {
+    const container = document.getElementById(containerId);
+    const actions = document.getElementById(actionsId);
+    const badge = document.getElementById(badgeId);
+
+    if (!keyData) return;
+
+    const isExpired = keyData.expires_at && (keyData.expires_at * 1000) < Date.now();
+    const expiryText = formatExpiry(keyData.expires_at);
+
+    badge.textContent = isExpired ? 'Expired' : 'Active';
+    badge.className = 'badge ' + (isExpired ? 'expired' : 'active');
+
+    container.innerHTML = `
+      <div class="key-section">
+        <div class="key-label">License key</div>
+        <div class="key-display">
+          <span class="key-text" id="${containerId}Text">${maskKey(keyData.key)}</span>
+          <button class="key-btn" onclick="toggleKey('${containerId}', '${keyData.key}')" title="Show/Hide">👁</button>
+          <button class="key-btn" onclick="copyKey('${keyData.key}')" title="Copy">📋</button>
+        </div>
+        <div class="key-expiry ${isExpired ? 'expired' : ''}">${expiryText}</div>
+      </div>
+    `;
+
+    actions.style.display = 'flex';
+  }
+
+  const keyVisible = {};
+
+  function toggleKey(id, key) {
+    const el = document.getElementById(id + 'Text');
+    keyVisible[id] = !keyVisible[id];
+    el.textContent = keyVisible[id] ? key : maskKey(key);
+  }
+
+  function copyKey(key) {
+    navigator.clipboard.writeText(key).then(() => showToast('Key copied to clipboard'));
+  }
+
+  function downloadExternal() {
+    showToast('Download link will be set up by admin in Discord.');
+  }
+
+  async function loadDashboard() {
+    const key = localStorage.getItem('prive_key');
+    if (!key) {
+      window.location.href = 'login.html';
+      return;
+    }
+
+    // Set user initial from key
+    document.getElementById('userInitial').textContent = key.charAt(6) || 'P';
+
+    try {
+      const res = await fetch(`${API_BASE}/auth/activate`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ key }),
+      });
+
+      const data = await res.json();
+
+      if (data.success) {
+        const plan = data.plan || 'script';
+
+        const keyData = {
+          key: key,
+          plan: plan,
+          hwid_bound: data.hwid_bound,
+          expires_at: data.expires_at || null,
+        };
+
+        if (plan === 'script') {
+          renderKey('scriptKeySection', 'scriptActions', 'scriptBadge', keyData);
+        } else if (plan === 'internal') {
+          renderKey('internalKeySection', 'internalActions', 'internalBadge', keyData);
+        }
+      } else {
+        showToast('Key invalid or expired. Please log in again.');
+        setTimeout(() => { localStorage.removeItem('prive_key'); window.location.href = 'login.html'; }, 2000);
+      }
+    } catch (e) {
+      showToast('Cannot reach auth server.');
+    }
+  }
+
+  loadDashboard();
+</script>
+
+</body>
+</html>

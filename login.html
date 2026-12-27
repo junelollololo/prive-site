@@ -214,11 +214,9 @@ async function doLogin() {
 
     if (data.success) {
       showStatus('Authenticated! Key is valid and HWID matches.', 'success');
-      if (document.getElementById('rememberKey').checked) {
-        localStorage.setItem('prive_key', key);
-      }
+      localStorage.setItem('prive_key', key);
       setTimeout(() => {
-        window.location.href = 'prive.html';
+        window.location.href = 'dashboard.html';
       }, 1000);
     } else {
       showStatus(data.error || 'Invalid key or HWID mismatch.', 'error');
@@ -248,7 +246,7 @@ async function doActivate() {
     if (data.success) {
       showStatus('Key activated! Redirecting...', 'success');
       localStorage.setItem('prive_key', key);
-      setTimeout(() => { window.location.href = 'prive.html'; }, 1200);
+      setTimeout(() => { window.location.href = 'dashboard.html'; }, 1200);
     } else {
       showStatus(data.error || 'Activation failed.', 'error');
     }
